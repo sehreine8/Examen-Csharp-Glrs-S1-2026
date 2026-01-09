@@ -1,0 +1,38 @@
+@model List<Examen_Csharp.Models.Inscription>
+
+<h2>Liste des inscriptions</h2>
+
+<form method="get">
+    Classe :
+    <select name="classeId">
+        <option value="">Toutes</option>
+        @foreach (var c in ViewBag.Classes)
+        {
+            <option value="@c.Id">@c.Libelle</option>
+        }
+    </select>
+    <button type="submit">Filtrer</button>
+</form>
+
+<table border="1">
+    <tr>
+        <th>Date</th>
+        <th>Étudiant</th>
+        <th>Classe</th>
+        <th>Année</th>
+        <th>Montant</th>
+    </tr>
+
+@foreach (var i in Model)
+{
+    <tr>
+        <td>@i.Date.ToShortDateString()</td>
+        <td>@i.Etudiant.Matricule - @i.Etudiant.Nom</td>
+        <td>@i.Classe.Libelle</td>
+        <td>@i.AnneeScolaire.Libelle</td>
+        <td>@i.Montant</td>
+    </tr>
+}
+</table>
+
+<a href="/Inscription/Create">Nouvelle inscription</a>

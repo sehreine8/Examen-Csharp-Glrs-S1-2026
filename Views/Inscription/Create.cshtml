@@ -1,0 +1,33 @@
+<h2>Nouvelle inscription</h2>
+
+<form method="post">
+    Matricule <br />
+    <input name="matricule" /><br /><br />
+
+    Nom <br />
+    <input name="nom" /><br /><br />
+
+    Prénom <br />
+    <input name="prenom" /><br /><br />
+
+    Classe <br />
+    <select name="classeId">
+        @foreach (var c in ViewBag.Classes)
+        {
+            <option value="@c.Id">@c.Libelle</option>
+        }
+    </select><br /><br />
+
+    Année scolaire <br />
+    <select name="anneeId">
+        @foreach (var a in ViewBag.Annees)
+        {
+            <option value="@a.Id">@a.Libelle</option>
+        }
+    </select><br /><br />
+
+    Montant <br />
+    <input type="number" name="montant" /><br /><br />
+
+    <button type="submit">Enregistrer</button>
+</form>
